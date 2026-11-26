@@ -1,0 +1,24 @@
+services:
+  terraform:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    container_name: terraform-aws-mvp-dev
+    volumes:
+      - .:/workspaces/terraform-aws-mvp:cached
+      - vscode-server:/home/vscode/.vscode-server
+    working_dir: /workspaces/terraform-aws-mvp
+    command: sleep infinity
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - TZ=UTC
+    user: vscode
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  vscode-server:

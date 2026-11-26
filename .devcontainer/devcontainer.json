@@ -1,0 +1,28 @@
+{
+  "name": "Terraform AWS MVP - DevContainer",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "terraform",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.terraform",
+        "vivaxy.vscode-conventional-commits"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.formatOnSave": true,
+        "[terraform]": {
+          "editor.defaultFormatter": "hashicorp.terraform"
+        },
+        "[terraform-vars]": {
+          "editor.defaultFormatter": "hashicorp.terraform"
+        },
+        "files.exclude": {
+          "**/.terraform": true
+        }
+      }
+    }
+  },
+  "remoteUser": "vscode"
+}
