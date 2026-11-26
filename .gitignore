@@ -1,0 +1,10 @@
+# Archivos de entorno con credenciales
+.env
+
+# Archivos propios de Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
