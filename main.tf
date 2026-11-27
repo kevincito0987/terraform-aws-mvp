@@ -13,27 +13,18 @@ provider "aws" {
   region = var.aws_region
 }
 
-module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.0"
+resource "aws_instance" "lab_instances" {
+  count = var.instance_count
 
-  name = var.vpc_name
-  cidr = var.vpc_cidr
-
-  azs             = var.azs
-  public_subnets  = var.public_subnets
-  private_subnets = var.private_subnets
-
-  enable_nat_gateway = false
-  single_nat_gateway = false
-  enable_vpn_gateway = false
-  enable_dns_hostnames = true
-  enable_dns_support   = true
+  ami                         = var.ami_id
+  instance_type               = var.instance_type
+  subnet_id                   = var.subnet_id
+  associate_public_ip_address = true
 
   tags = {
-    Name      = var.vpc_name
+    Name      = "${var.vpc_name}-ec2-${count.index + 1}"
     ManagedBy = "Terraform"
     Project   = "epam-devops-cloud-iac"
-    Task      = "task-2"
+    Task      = "task-3"
   }
 }
